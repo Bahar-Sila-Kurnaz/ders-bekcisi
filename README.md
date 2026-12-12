@@ -6,7 +6,7 @@ Ders çalışırken telefonu eline aldığında bilgisayarın kamerasıyla fark 
 
 1. MediaPipe nesne algılayıcı görüntüde telefonu arar.
 2. El algılayıcı ellerin yerini bulur.
-3. Telefon ile el yaklaşık 1 saniye boyunca üst üste gelirse sesli ve görsel uyarı verir.
+3. Telefon yaklaşık 1 saniye boyunca görünürse sesli ve görsel uyarı verir. "Yalnızca telefon elimdeyken uyar" seçilirse telefonun bir elle üst üste gelmesi de gerekir.
 
 Görüntü tarayıcıda işlenir, sunucuya gönderilmez. İlk açılışta kütüphane ve modeller internetten indirilir.
 

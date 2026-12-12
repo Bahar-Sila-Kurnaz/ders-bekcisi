@@ -9,13 +9,14 @@
 <body>
   <main>
     <h1>Ders Bekçisi 👀</h1>
-    <p>Ders çalışırken telefonu eline alırsan seni uyarır. Görüntü bilgisayarından dışarı gönderilmez.</p>
+    <p>Ders çalışırken kamerada telefon görünürse seni uyarır. Görüntü bilgisayarından dışarı gönderilmez.</p>
     <div class="kamera">
       <video id="video" muted playsinline></video>
       <canvas id="tuval"></canvas>
     </div>
     <p id="durum" role="status">Başlamak için düğmeye bas</p>
     <button id="dugme">Başlat</button>
+    <p><label><input type="checkbox" id="elSarti"> Yalnızca telefon elimdeyken uyar (telefon masada duruyorsa işaretle)</label></p>
     <p>Yakalanma: <b id="sayi">0</b> · Telefonla geçen süre: <b id="sure">0</b> sn</p>
   </main>
   <script type="module" src="uygulama.js"></script>

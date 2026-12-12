@@ -19,6 +19,11 @@ export function telefonElde(telefonlar, eller) {
   return telefonlar.some((t) => eller.some((e) => kesisiyor(t, e)));
 }
 
+// elSarti kapalıyken telefonun görünmesi yeter (el kadraj dışında olabilir).
+export function yakalandi(telefonlar, eller, elSarti) {
+  return elSarti ? telefonElde(telefonlar, eller) : telefonlar.length > 0;
+}
+
 // Anlık yanlış algılamalara uyarı vermemek için süre takibi.
 export function bekciOlustur({ beklemeMs = 1000, toleransMs = 1500, tekrarMs = 5000 } = {}) {
   let baslangic = null, sonGorulme = null, sonUyari = null, sayi = 0, toplamMs = 0, onceki = null;

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { telefonElde, bekciOlustur } from "./mantik.js";
+import { telefonElde, yakalandi, bekciOlustur } from "./mantik.js";
 
 const kutu = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
 
@@ -22,4 +22,11 @@ test("kısa algılama uyarı vermez, sürekli algılama bir kez sayılır", () =
   const tekrar = b(true, 9000);
   assert.deepEqual([tekrar.uyar, tekrar.sayi], [true, 1]);
   assert.equal(b(false, 11000).aktif, false);
+});
+
+test("el şartı kapalıyken telefonun görünmesi yeter", () => {
+  const tel = kutu(0.4, 0.4, 0.5, 0.6);
+  assert.equal(yakalandi([tel], [], false), true);
+  assert.equal(yakalandi([tel], [], true), false);
+  assert.equal(yakalandi([], [], false), false);
 });

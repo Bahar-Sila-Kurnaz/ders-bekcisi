@@ -1,6 +1,6 @@
 import { FilesetResolver, ObjectDetector, HandLandmarker }
   from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs";
-import { elKutusu, telefonElde, bekciOlustur } from "./mantik.js";
+import { elKutusu, yakalandi, bekciOlustur } from "./mantik.js";
 
 const WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
 const MODELLER = "https://storage.googleapis.com/mediapipe-models";
@@ -14,7 +14,7 @@ async function modelleriYukle() {
   const dosyalar = await FilesetResolver.forVisionTasks(WASM);
   algilayici = await ObjectDetector.createFromOptions(dosyalar, {
     baseOptions: { modelAssetPath: `${MODELLER}/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite` },
-    runningMode: "VIDEO", categoryAllowlist: ["cell phone"], scoreThreshold: 0.35,
+    runningMode: "VIDEO", categoryAllowlist: ["cell phone"], scoreThreshold: 0.25,
   });
   elBulucu = await HandLandmarker.createFromOptions(dosyalar, {
     baseOptions: { modelAssetPath: `${MODELLER}/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task` },
@@ -52,7 +52,7 @@ function kare() {
   eller.forEach((e) => ciz(e, "#4ade80"));
   telefonlar.forEach((t) => ciz(t, "#f87171"));
 
-  const d = bekci(telefonElde(telefonlar, eller), simdi);
+  const d = bekci(yakalandi(telefonlar, eller, $("elSarti").checked), simdi);
   document.body.classList.toggle("uyari", d.aktif);
   $("durum").textContent = d.aktif ? "📵 Telefonu bırak, derse dön!" : "📚 Aferin, çalışmaya devam";
   $("sayi").textContent = d.sayi;
